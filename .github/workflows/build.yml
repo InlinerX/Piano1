@@ -13,17 +13,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: ZIP entpacken
+        run: unzip -q PianoFlow.zip
+
+      - name: Java einrichten
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Upload APK
+      - name: APK bauen
+        working-directory: PianoFlow
+        run: gradle :app:assembleDebug
+
+      - name: APK hochladen
         uses: actions/upload-artifact@v4
         with:
           name: Piano1-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: PianoFlow/app/build/outputs/apk/debug/*.apk
